@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cubo Mágico — História, Técnicas e Recordes</title>
+<meta name="description" content="Tudo sobre o Cubo Mágico: história, como resolver, notação, recordes mundiais e curiosidades.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e8333c;--o:#ff8a1f;--y:#ffd500;--g:#14a44d;--b:#1e5bd8;--w:#ffffff;--ink:#121318;--ink2:#1c1e26;--txt:#f2f2f2;--mut:#a8abb8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--ink);color:var(--txt);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Archivo Black',sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.stripe{height:6px;display:flex}.stripe span{flex:1}
+.stripe span:nth-child(1){background:var(--r)}.stripe span:nth-child(2){background:var(--o)}.stripe span:nth-child(3){background:var(--y)}.stripe span:nth-child(4){background:var(--g)}.stripe span:nth-child(5){background:var(--b)}.stripe span:nth-child(6){background:var(--w)}
+nav{position:sticky;top:0;z-index:50;background:rgba(18,19,24,.88);backdrop-filter:blur(10px);border-bottom:1px solid #2a2c36}
+.nav-in{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.logo{display:flex;gap:10px;align-items:center;font-family:'Archivo Black';font-size:1.2rem}
+.mini{display:grid;grid-template-columns:repeat(3,9px);gap:2px}.mini i{width:9px;height:9px;border-radius:2px}
+.links{display:flex;gap:26px;font-weight:600;font-size:.95rem}.links a:hover{color:var(--y)}
+.burger{display:none;background:none;border:0;color:var(--txt);font-size:1.7rem;cursor:pointer}
+header{max-width:1200px;margin:auto;padding:90px 24px 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+header h1{font-size:clamp(2.6rem,6vw,4.8rem)}
+header h1 em{font-style:normal;background:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mut);font-size:1.15rem;margin:22px 0 32px;max-width:520px}
+.btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:800;margin-right:10px;margin-bottom:10px;transition:transform .2s;cursor:pointer;font-size:1rem;font-family:inherit;color:var(--txt);background:none}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--y);color:var(--ink);border:0}.btn.s{border:2px solid #3a3d4a}
+.scene{perspective:900px;height:360px;display:flex;align-items:center;justify-content:center}
+.cube{width:200px;height:200px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.face{position:absolute;width:200px;height:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:#0a0a0d;border-radius:14px}
+.face i{border-radius:7px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}.f3{transform:rotateY(90deg) translateZ(100px)}.f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
+@keyframes spin{from{transform:rotateX(-25deg) rotateY(0)}to{transform:rotateX(-25deg) rotateY(360deg)}}
+.cube:hover{animation-play-state:paused}
+section{max-width:1200px;margin:auto;padding:90px 24px}
+.tag{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px}
+.lead{color:var(--mut);max-width:680px;font-size:1.08rem;margin-bottom:44px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--ink2);border-radius:18px;padding:26px;border-top:5px solid}
+.stat b{font-family:'Archivo Black';font-size:2rem;display:block}
+.stat span{color:var(--mut);font-size:.92rem}
+.timeline{position:relative;border-left:3px dashed #343746;margin-left:12px}
+.ev{position:relative;padding:0 0 34px 34px}
+.ev::before{content:'';position:absolute;left:-11px;top:4px;width:19px;height:19px;border-radius:5px;background:var(--c)}
+.ev h3{font-size:1.25rem}.ev small{color:var(--c);font-weight:800}.ev p{color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--ink2);border-radius:20px;padding:28px;transition:transform .25s,box-shadow .25s;border:1px solid #2a2c36}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px var(--c)}
+.card .n{min-width:46px;width:fit-content;padding:0 8px;height:46px;border-radius:12px;background:var(--c);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:1.2rem;margin-bottom:16px}
+.card h3{margin-bottom:8px;font-size:1.2rem}.card p{color:var(--mut);font-size:.95rem}
+.notation{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.mv{background:var(--ink2);border-radius:16px;padding:20px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.2s}
+.mv:hover,.mv.on{border-color:var(--c)}
+.mv b{font-family:'Archivo Black';font-size:2rem;color:var(--c)}.mv span{display:block;color:var(--mut);font-size:.85rem}
+#mvInfo{margin-top:20px;background:var(--ink2);padding:18px 22px;border-radius:14px;color:var(--mut);min-height:60px}
+table{width:100%;border-collapse:collapse;background:var(--ink2);border-radius:18px;overflow:hidden}
+th,td{padding:16px 18px;text-align:left}th{background:#262935;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+tr+tr td{border-top:1px solid #2a2c36}td.t{font-family:'Archivo Black';color:var(--y)}
+.tw{overflow-x:auto}
+.timer{background:var(--ink2);border-radius:24px;padding:40px;text-align:center;border:1px solid #2a2c36}
+#scr{font-family:monospace;font-size:1.25rem;color:var(--y);margin-bottom:20px;word-spacing:6px}
+#time{font-family:'Archivo Black';font-size:clamp(3.5rem,10vw,6rem);transition:color .2s;user-select:none}
+#time.ready{color:var(--g)}#time.hold{color:var(--r)}
+.hint{color:var(--mut);margin:10px 0 22px}
+#hist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+#hist span{background:#262935;padding:6px 12px;border-radius:8px;font-size:.9rem}
+.avg{margin-top:14px;color:var(--mut)}
+.facts .card{border-left:5px solid var(--c)}
+footer{text-align:center;padding:40px 24px;color:var(--mut);border-top:1px solid #2a2c36}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.reveal.vis{opacity:1;transform:none}
+@media(max-width:900px){header{grid-template-columns:1fr;text-align:center;padding-top:50px}header p{margin-inline:auto}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.notation{grid-template-columns:repeat(3,1fr)}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink);padding:20px 24px;gap:16px;border-bottom:1px solid #2a2c36}.links.open{display:flex}.burger{display:block}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}.scene{height:280px}.cube{transform:scale(.8)}}
+</style>
+</head>
+<body>
+<div class="stripe"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<nav><div class="nav-in">
+<a href="#" class="logo"><span class="mini" id="mini"></span>Cubo Mágico</a>
+<button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+<div class="links" id="links"><a href="#historia">História</a><a href="#resolver">Como resolver</a><a href="#notacao">Notação</a><a href="#recordes">Recordes</a><a href="#cronometro">Cronômetro</a><a href="#curiosidades">Curiosidades</a></div>
+</div></nav>
+
+<header>
+<div>
+<h1>O quebra-cabeça mais <em>famoso</em> do mundo</h1>
+<p>Seis cores, 54 adesivos e mais de 43 quintilhões de combinações. Descubra a história, aprenda a resolver e teste sua velocidade.</p>
+<a href="#resolver" class="btn p">Aprender a resolver</a><a href="#cronometro" class="btn s">Testar meu tempo</a>
+</div>
+<div class="scene"><div class="cube" id="cube"></div></div>
+</header>
+
+<section class="reveal">
+<div class="stats">
+<div class="stat" style="border-color:var(--r)"><b data-c="1974">0</b><span>Ano de criação</span></div>
+<div class="stat" style="border-color:var(--y)"><b data-c="500">0</b><span>Milhões de cubos vendidos (aprox.)</span></div>
+<div class="stat" style="border-color:var(--g)"><b data-c="20">0</b><span>Movimentos máximos para resolver qualquer posição</span></div>
+<div class="stat" style="border-color:var(--b)"><b>3,05s</b><span>Recorde mundial (single)</span></div>
+</div>
+</section>
+
+<section id="historia" class="reveal">
+<span class="tag" style="background:var(--r)">História</span>
+<h2>De sala de aula a fenômeno global</h2>
+<p class="lead">Criado por um professor húngaro para ensinar geometria, o cubo virou o brinquedo mais vendido da história.</p>
+<div class="timeline">
+<div class="ev" style="--c:var(--r)"><small>1974</small><h3>A invenção</h3><p>Ernő Rubik, professor de arquitetura em Budapeste, cria o cubo para explicar movimentos tridimensionais aos alunos. Ele próprio levou cerca de um mês para resolvê-lo.</p></div>
+<div class="ev" style="--c:var(--o)"><small>1977</small><h3>Primeiras lojas</h3><p>O cubo chega às lojas de brinquedo da Hungria.</p></div>
+<div class="ev" style="--c:var(--y)"><small>1980</small><h3>Lançamento mundial</h3><p>Rebatizado como "Rubik's Cube", conquista o mundo e ganha o prêmio de Brinquedo do Ano na Alemanha.</p></div>
+<div class="ev" style="--c:var(--g)"><small>1982</small><h3>Primeiro campeonato</h3><p>Budapeste sedia o primeiro campeonato mundial, vencido por Minh Thai com 22,95 segundos.</p></div>
+<div class="ev" style="--c:var(--b)"><small>2004</small><h3>Nasce a WCA</h3><p>A World Cube Association passa a organizar competições oficiais em todo o planeta.</p></div>
+<div class="ev" style="--c:var(--w)"><small>Hoje</small><h3>Speedcubing</h3><p>Milhares de competições, cubos magnéticos e recordes abaixo de 4 segundos.</p></div>
+</div>
+</section>
+
+<section id="resolver" class="reveal">
+<span class="tag" style="background:var(--o);color:var(--ink)">Como resolver</span>
+<h2>Método de camadas para iniciantes</h2>
+<p class="lead">O método mais ensinado no mundo divide a solução em etapas simples. Com prática, qualquer pessoa resolve em poucos minutos.</p>
+<div class="grid3">
+<div class="card" style="--c:var(--w)"><div class="n">1</div><h3>Cruz branca</h3><p>Forme uma cruz na face branca, alinhando as arestas com os centros laterais.</p></div>
+<div class="card" style="--c:var(--r)"><div class="n">2</div><h3>Cantos brancos</h3><p>Posicione os 4 cantos brancos usando R U R' U' até completar a primeira camada.</p></div>
+<div class="card" style="--c:var(--o)"><div class="n">3</div><h3>Segunda camada</h3><p>Encaixe as 4 arestas do meio com os algoritmos para a direita e esquerda.</p></div>
+<div class="card" style="--c:var(--y)"><div class="n">4</div><h3>Cruz amarela</h3><p>Use F R U R' U' F' para formar a cruz amarela no topo.</p></div>
+<div class="card" style="--c:var(--g)"><div class="n">5</div><h3>Face amarela</h3><p>Oriente os cantos com R U R' U R U2 R' até toda a face ficar amarela.</p></div>
+<div class="card" style="--c:var(--b)"><div class="n">6–7</div><h3>Última camada</h3><p>Posicione cantos e arestas nos lugares certos e pronto: cubo resolvido!</p></div>
+</div>
+</section>
+
+<section id="notacao" class="reveal">
+<span class="tag" style="background:var(--y);color:var(--ink)">Notação</span>
+<h2>Fale a língua dos cubistas</h2>
+<p class="lead">Cada letra indica uma face girada no sentido horário. Um apóstrofo (') indica anti-horário e o número 2, meia volta. Clique em um movimento:</p>
+<div class="notation" id="notation"></div>
+<div id="mvInfo">Selecione um movimento acima para ver a explicação.</div>
+</section>
+
+<section id="recordes" class="reveal">
+<span class="tag" style="background:var(--g)">Recordes</span>
+<h2>Os mais rápidos do planeta</h2>
+<p class="lead">Recordes mundiais reconhecidos pela WCA em algumas categorias (os valores podem já ter sido superados).</p>
+<div class="tw"><table>
+<tr><th>Categoria</th><th>Tempo</th><th>Recordista</th><th>País</th></tr>
+<tr><td>3x3x3 — single</td><td class="t">3,05s</td><td>Xuanyi Geng</td><td>China</td></tr>
+<tr><td>3x3x3 — média</td><td class="t">3,90s</td><td>Yiheng Wang</td><td>China</td></tr>
+<tr><td>2x2x2 — single</td><td class="t">0,43s</td><td>Teodor Zajder</td><td>Polônia</td></tr>
+<tr><td>4x4x4 — single</td><td class="t">15,18s</td><td>Max Park</td><td>EUA</td></tr>
+<tr><td>3x3x3 — uma mão</td><td class="t">5,66s</td><td>Max Park</td><td>EUA</td></tr>
+<tr><td>3x3x3 — vendado</td><td class="t">11,45s</td><td>Charlie Eggins</td><td>Austrália</td></tr>
+</table></div>
+</section>
+
+<section id="cronometro" class="reveal">
+<span class="tag" style="background:var(--b)">Cronômetro</span>
+<h2>Quanto tempo você leva?</h2>
+<p class="lead">Embaralhe seu cubo com a sequência abaixo e cronometre sua resolução, como numa competição de verdade.</p>
+<div class="timer">
+<div id="scr"></div>
+<div id="time">0.00</div>
+<p class="hint">Segure <b>Espaço</b> (ou toque e segure o tempo) até ficar verde e solte para iniciar. Pressione de novo para parar.</p>
+<button class="btn p" id="newScr">Novo embaralhamento</button><button class="btn s" id="clr">Limpar tempos</button>
+<div id="hist"></div><div class="avg" id="avg"></div>
+</div>
+</section>
+
+<section id="curiosidades" class="reveal facts">
+<span class="tag" style="background:var(--w);color:var(--ink)">Curiosidades</span>
+<h2>Você sabia?</h2>
+<p class="lead">Fatos surpreendentes sobre o cubo mais famoso do mundo.</p>
+<div class="grid3">
+<div class="card" style="--c:var(--r)"><h3>43 quintilhões</h3><p>São 43.252.003.274.489.856.000 combinações possíveis. Testando uma por segundo, levaria bilhões de anos.</p></div>
+<div class="card" style="--c:var(--o)"><h3>Número de Deus</h3><p>Em 2010 provou-se que qualquer embaralhamento pode ser resolvido em no máximo 20 movimentos.</p></div>
+<div class="card" style="--c:var(--y)"><h3>Robôs velozes</h3><p>Robôs já resolveram o cubo em menos de 0,4 segundo.</p></div>
+<div class="card" style="--c:var(--g)"><h3>Resolvido com os pés</h3><p>A categoria existiu oficialmente na WCA até 2020, com recordes perto de 16 segundos.</p></div>
+<div class="card" style="--c:var(--b)"><h3>Centros fixos</h3><p>As peças centrais nunca mudam de posição: elas definem a cor de cada face.</p></div>
+<div class="card" style="--c:var(--w)"><h3>Cores opostas</h3><p>Branco fica oposto ao amarelo, vermelho ao laranja e azul ao verde.</p></div>
+</div>
+</section>
+
+<footer><div class="stripe" style="max-width:240px;margin:0 auto 18px;border-radius:4px;overflow:hidden"><span></span><span></span><span></span><span></span><span></span><span></span></div>Feito com 🧩 para os apaixonados pelo Cubo Mágico.</footer>
+
+<script>
+const C=['var(--r)','var(--o)','var(--y)','var(--g)','var(--b)','var(--w)'];
+const cube=document.getElementById('cube');
+for(let f=1;f<=6;f++){const d=document.createElement('div');d.className='face f'+f;for(let i=0;i<9;i++){const s=document.createElement('i');s.style.background=C[(f+i*(f%2?1:2))%6];d.appendChild(s)}cube.appendChild(d)}
+const mini=document.getElementById('mini');for(let i=0;i<9;i++){const s=document.createElement('i');s.style.background=C[i%6];mini.appendChild(s)}
+document.getElementById('burger').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');e.target.querySelectorAll('[data-c]').forEach(el=>{const t=+el.dataset.c;let v=0;const st=Math.max(1,Math.ceil(t/60));const iv=setInterval(()=>{v=Math.min(t,v+st);el.textContent=v;if(v>=t)clearInterval(iv)},20)});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const M=[['R','Direita','var(--r)','Gira a face da direita no sentido horário (olhando para ela).'],['L','Esquerda','var(--o)','Gira a face da esquerda no sentido horário.'],['U','Cima','var(--w)','Gira a face de cima no sentido horário.'],['D','Baixo','var(--y)','Gira a face de baixo no sentido horário.'],['F','Frente','var(--g)','Gira a face da frente no sentido horário.'],['B','Trás','var(--b)','Gira a face de trás no sentido horário (olhando por trás).']];
+const nt=document.getElementById('notation'),info=document.getElementById('mvInfo');
+M.forEach(([l,n,c,d])=>{const e=document.createElement('div');e.className='mv';e.style.setProperty('--c',c);e.innerHTML=`<b>${l}</b><span>${n}</span>`;e.onclick=()=>{nt.querySelectorAll('.mv').forEach(x=>x.classList.remove('on'));e.classList.add('on');info.innerHTML=`<b style="color:${c}">${l}</b> — ${d} <b>${l}'</b> gira no sentido anti-horário e <b>${l}2</b> gira 180°.`};nt.appendChild(e)});
+const faces=['R','L','U','D','F','B'],mods=['',"'",'2'],ax={R:0,L:0,U:1,D:1,F:2,B:2};
+function scramble(){let s=[],last='',la=-1,cnt=0;while(s.length<20){const f=faces[Math.random()*6|0];if(f===last)continue;if(ax[f]===la&&cnt>=2)continue;cnt=ax[f]===la?cnt+1:1;la=ax[f];last=f;s.push(f+mods[Math.random()*3|0])}document.getElementById('scr').textContent=s.join(' ')}
+scramble();
+const tEl=document.getElementById('time');let state='idle',start=0,raf,hold,times=JSON.parse(localStorage.getItem('cuboTempos')||'[]');
+const fmt=ms=>(ms/1000).toFixed(2);
+function render(){document.getElementById('hist').innerHTML=times.slice(-12).map(t=>`<span>${fmt(t)}</span>`).join('');const a=document.getElementById('avg');if(!times.length){a.innerHTML='';return}let txt=`Melhor: <b>${fmt(Math.min(...times))}s</b>`;if(times.length>=5){const l=times.slice(-5).sort((x,y)=>x-y).slice(1,4);txt+=` · Média de 5: <b>${fmt(l.reduce((x,y)=>x+y)/3)}s</b>`}a.innerHTML=txt}
+render();
+function down(){if(state==='running'){cancelAnimationFrame(raf);const t=performance.now()-start;tEl.textContent=fmt(t);times.push(t);localStorage.setItem('cuboTempos',JSON.stringify(times));render();scramble();state='stopped';return}if(state==='idle'||state==='done'){state='holding';tEl.className='hold';hold=setTimeout(()=>{if(state==='holding'){state='ready';tEl.className='ready';tEl.textContent='0.00'}},400)}}
+function up(){if(state==='stopped'){state='done';return}clearTimeout(hold);if(state==='ready'){state='running';tEl.className='';start=performance.now();const loop=()=>{tEl.textContent=fmt(performance.now()-start);raf=requestAnimationFrame(loop)};loop()}else if(state==='holding'){state='idle';tEl.className=''}}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();down()}});
+document.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();up()}});
+tEl.addEventListener('touchstart',e=>{e.preventDefault();down()});tEl.addEventListener('touchend',e=>{e.preventDefault();up()});
+document.getElementById('newScr').onclick=e=>{e.target.blur();scramble()};
+document.getElementById('clr').onclick=e=>{e.target.blur();times=[];localStorage.removeItem('cuboTempos');render()};
+</script>
+</body>
+</html>
