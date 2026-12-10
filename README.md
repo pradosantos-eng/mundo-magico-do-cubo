@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Mundo Magico Do Cubo
+
+Crie um site completo, moderno e responsivo sobre o Cubo Mágico (Cubo de Rubik) em um único arquivo HTML com CSS e JavaScript embutidos. O site deve ser em português do Brasil, com design atraente e colorido, usando as cores clássicas do cubo (vermelho, laranja, amarelo, verde, azul e branco).
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://mundo-magico-do-cubo.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fd15b0d1-1533-469c-9bba-cedcffe04771).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
